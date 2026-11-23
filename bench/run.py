@@ -70,7 +70,9 @@ def run_cli(cli: Path, args: list[str]) -> tuple[dict[str, str], float, int]:
     return pairs, wall, usage.ru_maxrss  # ru_maxrss is KiB on Linux
 
 
-def level_range(spec: str, cli: Path, pack: Path) -> range:
+def level_range(spec: str | list[int], cli: Path, pack: Path) -> list[int] | range:
+    if isinstance(spec, list):
+        return spec
     if spec == "all":
         err = subprocess.run([str(cli), "-p", str(pack), "-l", "1", "--max-expanded", "1"],
                              capture_output=True, text=True).stderr

@@ -1,0 +1,13 @@
+config,level,repeat,wall_s,maxrss_kib,solver,heuristic,tunnels,corrals,partial_expansion,threads,solved,stopped,generated,expanded,reexpanded,visited,frontier,pruned_dead,pruned_freeze,tunnel_pushes,corral_states,moves,pushes
+rank,2,0,2.092964,47004,astar,matching+frozen+lc,true,true,true,1,false,expansion_limit,4667846,1000000,34988,1008631,540131,821190,612851,110008,684374,,
+rank,2,1,2.076294,46912,astar,matching+frozen+lc,true,true,true,1,false,expansion_limit,4667846,1000000,34988,1008631,540131,821190,612851,110008,684374,,
+rank,2,2,2.070015,46832,astar,matching+frozen+lc,true,true,true,1,false,expansion_limit,4667846,1000000,34988,1008631,540131,821190,612851,110008,684374,,
+rank,3,0,0.652178,20568,astar,matching+frozen+lc,true,true,true,1,true,,1601343,326139,298,396654,230950,464190,179207,39748,111922,420,134
+rank,3,1,0.640466,20568,astar,matching+frozen+lc,true,true,true,1,true,,1601343,326139,298,396654,230950,464190,179207,39748,111922,420,134
+rank,3,2,0.641367,20568,astar,matching+frozen+lc,true,true,true,1,true,,1601343,326139,298,396654,230950,464190,179207,39748,111922,420,134
+rank,4,0,3.955729,66524,astar,matching+frozen+lc,true,true,true,1,false,expansion_limit,6006925,1000000,0,1111337,701866,903007,1607643,0,408774,,
+rank,4,1,3.975886,66524,astar,matching+frozen+lc,true,true,true,1,false,expansion_limit,6006925,1000000,0,1111337,701866,903007,1607643,0,408774,,
+rank,4,2,3.971663,66308,astar,matching+frozen+lc,true,true,true,1,false,expansion_limit,6006925,1000000,0,1111337,701866,903007,1607643,0,408774,,
+rank,5,0,1.949460,51996,astar,matching+frozen+lc,true,true,true,1,false,expansion_limit,4201255,1000000,32,1060738,670632,977118,497202,274733,718283,,
+rank,5,1,1.965599,52056,astar,matching+frozen+lc,true,true,true,1,false,expansion_limit,4201255,1000000,32,1060738,670632,977118,497202,274733,718283,,
+rank,5,2,1.959865,52188,astar,matching+frozen+lc,true,true,true,1,false,expansion_limit,4201255,1000000,32,1060738,670632,977118,497202,274733,718283,,
