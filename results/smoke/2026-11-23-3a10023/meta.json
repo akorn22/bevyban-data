@@ -1,0 +1,52 @@
+{
+  "experiment": "smoke",
+  "spec": {
+    "commit": "3a10023",
+    "pack": "Microban_155.xsb",
+    "levels": "1-10",
+    "repeats": 3,
+    "time_limit": 10,
+    "configs": [
+      {
+        "name": "astar-t1",
+        "args": [
+          "-s",
+          "astar",
+          "--threads",
+          "1"
+        ],
+        "group": "astar"
+      },
+      {
+        "name": "astar-t8",
+        "args": [
+          "-s",
+          "astar",
+          "--threads",
+          "8"
+        ],
+        "group": "astar"
+      },
+      {
+        "name": "bfs",
+        "args": [
+          "-s",
+          "bfs"
+        ]
+      }
+    ]
+  },
+  "commit": "3a10023215e54b859364f5f1459274777dfc0b49",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "pack": "Microban_155.xsb",
+  "pack_sha256": "4987d260dcf354cdc6bf804538eb631d74337484d35b53541b31476f78b78bc6",
+  "started": "2026-11-23T14:57:27+01:00",
+  "finished": "2026-11-23T14:57:27+01:00",
+  "machine": {
+    "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+    "cpus": 8,
+    "mem_total": "65380228 kB",
+    "kernel": "7.3.5",
+    "python": "3.13.18"
+  }
+}

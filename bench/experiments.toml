@@ -1,0 +1,22 @@
+# Named experiments for bench/run.py.
+#
+# commit      bevyban commit to build (any rev git understands; the full hash is recorded)
+# pack        file name under $BEVYBAN_LEVELS
+# levels      "N-M" or "all" (1-based, as in the CLI)
+# repeats     runs per level and config; stats must match across them
+# time_limit  seconds per CLI process (optional)
+# max_expanded  expansion budget per CLI process (optional)
+# configs     name + CLI args; configs with the same `group` must produce the
+#             same stats (e.g. one search at different thread counts)
+
+[smoke]
+commit = "3a10023"
+pack = "Microban_155.xsb"
+levels = "1-10"
+repeats = 3
+time_limit = 10
+configs = [
+  { name = "astar-t1", args = ["-s", "astar", "--threads", "1"], group = "astar" },
+  { name = "astar-t8", args = ["-s", "astar", "--threads", "8"], group = "astar" },
+  { name = "bfs", args = ["-s", "bfs"] },
+]

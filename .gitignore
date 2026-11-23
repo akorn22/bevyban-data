@@ -1,0 +1,5 @@
+# bevyban worktrees and target dirs built by bench/run.py
+/.build/
+# level packs belong to their authors
+*.xsb
+.direnv/
