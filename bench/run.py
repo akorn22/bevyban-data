@@ -7,7 +7,14 @@ and writes results/<experiment>/<date>-<commit>/{runs.csv,meta.json}.
 
 Wall time and peak RSS come from os.wait4 per process. Search stats must be
 identical across repeats and across configs in the same group, except for
-runs stopped by the time limit; the run fails otherwise.
+runs stopped by the time or memory limit; the run fails otherwise.
+
+With `memory_max` set, each process runs in a systemd scope with that memory
+cap; a process the kernel kills there is recorded as `stopped=memory`.
+
+Each finished run is appended to progress.jsonl in the result dir right away.
+Running an unfinished experiment again resumes it: runs already in
+progress.jsonl are kept, and only the missing ones are run.
 
 usage: bench/run.py EXPERIMENT
 env:   BEVYBAN_REPO    bevyban checkout (default: ../bevyban next to this repo)
@@ -32,7 +39,7 @@ REPO = Path(os.environ.get("BEVYBAN_REPO", ROOT.parent / "bevyban")).resolve()
 LEVELS = Path(os.environ.get("BEVYBAN_LEVELS", REPO / "bevyban-game/assets/levels"))
 
 # logfmt keys that name the configuration, not the search result.
-CONFIG_KEYS = {"level", "solver", "heuristic", "tunnels", "corrals", "partial_expansion", "threads"}
+CONFIG_KEYS = {"level", "solver", "heuristic", "tunnels", "corrals", "freeze", "partial_expansion", "threads"}
 
 
 def git(*args: str) -> str:
@@ -55,15 +62,22 @@ def build(commit: str) -> tuple[Path, str]:
     return Path(env["CARGO_TARGET_DIR"]) / "release" / "bevyban-cli", rustc
 
 
-def run_cli(cli: Path, args: list[str]) -> tuple[dict[str, str], float, int]:
+def run_cli(cli: Path, args: list[str], memory_max: str | None) -> tuple[dict[str, str], float, int]:
     """Runs the CLI once; returns its logfmt result pairs, wall seconds and peak RSS in KiB."""
+    command = [str(cli), *args]
+    if memory_max:
+        # The scope runs the command in place, so wait4 still measures it.
+        command = ["systemd-run", "--user", "--scope", "--quiet",
+                   "-p", f"MemoryMax={memory_max}", "-p", "MemorySwapMax=0", *command]
     start = time.perf_counter()
-    proc = subprocess.Popen([str(cli), *args], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    proc = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
     out = proc.stdout.read()
     _, status, usage = os.wait4(proc.pid, 0)
     wall = time.perf_counter() - start
     proc.returncode = os.waitstatus_to_exitcode(status)
     line = next((l for l in out.splitlines() if l.startswith("level=")), None)
+    if memory_max and proc.returncode == -9 and line is None:
+        return {"solved": "false", "stopped": "memory"}, wall, usage.ru_maxrss
     if proc.returncode != 0 or line is None:
         sys.exit(f"CLI failed (exit {proc.returncode}): {cli} {' '.join(args)}")
     pairs = dict(kv.split("=", 1) for kv in line.split())
@@ -100,9 +114,19 @@ def main() -> None:
     name = sys.argv[1]
     exp = tomllib.loads((ROOT / "bench/experiments.toml").read_text())[name]
     commit = git("rev-parse", exp["commit"])
-    out_dir = ROOT / "results" / name / f"{datetime.date.today()}-{commit[:7]}"
-    if out_dir.exists():
-        sys.exit(f"{out_dir} exists; move it away to rerun")
+    # An unfinished run of this experiment and commit is resumed.
+    existing = sorted((ROOT / "results" / name).glob(f"*-{commit[:7]}"))
+    if any((d / "meta.json").exists() for d in existing):
+        sys.exit(f"{name} at {commit[:7]} is done already; move its result dir away to rerun")
+    out_dir = existing[-1] if existing else ROOT / "results" / name / f"{datetime.date.today()}-{commit[:7]}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    progress = out_dir / "progress.jsonl"
+    done = {}
+    if progress.exists():
+        for line in progress.read_text().splitlines():
+            row = json.loads(line)
+            done[(row["config"], row["level"], row["repeat"])] = row
+        print(f"resuming {out_dir}: {len(done)} runs done", file=sys.stderr)
 
     cli, rustc = build(commit)
     pack = LEVELS / exp["pack"]
@@ -112,27 +136,37 @@ def main() -> None:
     if "max_expanded" in exp:
         limits += ["--max-expanded", str(exp["max_expanded"])]
 
-    started = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    started_file = out_dir / "started"
+    if not started_file.exists():
+        started_file.write_text(datetime.datetime.now().astimezone().isoformat(timespec="seconds"))
     rows = []
     stats_seen: dict[tuple, tuple[str, dict]] = {}
     for config in exp["configs"]:
         group = config.get("group", config["name"])
         for level in level_range(exp["levels"], cli, pack):
             for repeat in range(exp["repeats"]):
-                pairs, wall, rss = run_cli(cli, [*config["args"], "-p", str(pack), "-l", str(level), *limits])
-                rows.append({"config": config["name"], "level": level, "repeat": repeat,
-                             "wall_s": f"{wall:.6f}", "maxrss_kib": rss, **pairs})
-                print(f"{config['name']} level={level} repeat={repeat} solved={pairs['solved']} {wall:.3f}s",
-                      file=sys.stderr)
-                if pairs.get("stopped") == "time_limit":
-                    continue  # where a time limit stops the search depends on speed
-                stats = {k: v for k, v in pairs.items() if k not in CONFIG_KEYS}
+                row = done.get((config["name"], level, repeat))
+                if row is None:
+                    args = [*config["args"], "-p", str(pack), "-l", str(level), *limits]
+                    pairs, wall, rss = run_cli(cli, args, exp.get("memory_max"))
+                    # The CLI's own `level` pair is the same number as a string.
+                    pairs.pop("level", None)
+                    row = {"config": config["name"], "level": level, "repeat": repeat,
+                           "wall_s": f"{wall:.6f}", "maxrss_kib": rss, **pairs}
+                    with open(progress, "a") as f:
+                        f.write(json.dumps(row) + "\n")
+                    print(f"{config['name']} level={level} repeat={repeat} solved={row['solved']} {wall:.3f}s",
+                          file=sys.stderr)
+                rows.append(row)
+                if row.get("stopped") in ("time_limit", "memory"):
+                    continue  # where a limit stops the search depends on speed
+                stats = {k: v for k, v in row.items()
+                         if k not in CONFIG_KEYS | {"config", "repeat", "wall_s", "maxrss_kib"}}
                 seen = stats_seen.setdefault((group, level), (config["name"], stats))
                 if seen[1] != stats:
                     sys.exit(f"stats differ on level {level}: {seen[0]} {seen[1]} vs "
                              f"{config['name']} repeat {repeat} {stats}")
 
-    out_dir.mkdir(parents=True)
     fields = list(dict.fromkeys(k for row in rows for k in row))
     with open(out_dir / "runs.csv", "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
@@ -145,11 +179,13 @@ def main() -> None:
         "rustc": rustc,
         "pack": exp["pack"],
         "pack_sha256": hashlib.sha256(pack.read_bytes()).hexdigest(),
-        "started": started,
+        "started": started_file.read_text(),
         "finished": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "machine": machine(),
     }
     (out_dir / "meta.json").write_text(json.dumps(meta, indent=2) + "\n")
+    progress.unlink(missing_ok=True)
+    started_file.unlink()
     print(out_dir)
 
 
