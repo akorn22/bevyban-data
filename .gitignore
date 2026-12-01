@@ -3,3 +3,4 @@
 # level packs belong to their authors
 *.xsb
 .direnv/
+results/*.log
