@@ -1,0 +1,13 @@
+{
+  "experiment": "counterexample",
+  "commit": "19143babfd91a7776e864acf14277ff6a9a93112",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "machine": {
+    "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+    "cpus": 8,
+    "mem_total": "65380192 kB",
+    "kernel": "7.3.6",
+    "python": "3.13.18"
+  },
+  "finished": "2026-12-01T20:57:14+01:00"
+}

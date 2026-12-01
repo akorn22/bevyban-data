@@ -1,0 +1,16 @@
+{
+  "level": "Grigr2001_100.xsb level 65",
+  "before_reachable": true,
+  "pushes_from_start": 9,
+  "states_searched": 5500,
+  "after_is_one_push_from_before": true,
+  "test": "freezing_a_box_can_drop_the_frozen_estimate_by_3",
+  "test_passed": true,
+  "bound_before": "23 + 2 = 25 (matching + penalty)",
+  "bound_after": 22,
+  "test_output": [
+    "running 1 test",
+    ".",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 79 filtered out; finished in 0.00s"
+  ]
+}

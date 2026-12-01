@@ -4,3 +4,5 @@
 *.xsb
 .direnv/
 results/*.log
+# python artefacts
+__pycache__/
