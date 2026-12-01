@@ -1,0 +1,44 @@
+{
+  "experiment": "b1-pea",
+  "spec": {
+    "commit": "19143ba",
+    "pack": "XSokoban_90.xsb",
+    "levels": "2-5",
+    "repeats": 3,
+    "max_expanded": 3000000,
+    "configs": [
+      {
+        "name": "pea",
+        "args": [
+          "-s",
+          "astar",
+          "--threads",
+          "1"
+        ]
+      },
+      {
+        "name": "plain",
+        "args": [
+          "-s",
+          "astar",
+          "--threads",
+          "1",
+          "--no-partial-expansion"
+        ]
+      }
+    ]
+  },
+  "commit": "19143babfd91a7776e864acf14277ff6a9a93112",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "pack": "XSokoban_90.xsb",
+  "pack_sha256": "7d4045617038e39f26710e7cdd67b167b349b6b64b4052244a04cc5f4a9ed34f",
+  "started": "2026-12-01T17:32:36+01:00",
+  "finished": "2026-12-01T17:35:06+01:00",
+  "machine": {
+    "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+    "cpus": 8,
+    "mem_total": "65380192 kB",
+    "kernel": "7.3.6",
+    "python": "3.14.10"
+  }
+}

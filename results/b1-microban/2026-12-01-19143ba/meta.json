@@ -1,0 +1,116 @@
+{
+  "experiment": "b1-microban",
+  "spec": {
+    "commit": "19143ba",
+    "pack": "Microban_155.xsb",
+    "levels": "all",
+    "repeats": 1,
+    "time_limit": 10,
+    "memory_max": "48G",
+    "configs": [
+      {
+        "name": "full",
+        "args": [
+          "-s",
+          "astar",
+          "--threads",
+          "8"
+        ]
+      },
+      {
+        "name": "no-tunnels",
+        "args": [
+          "-s",
+          "astar",
+          "--threads",
+          "8",
+          "--no-tunnels"
+        ]
+      },
+      {
+        "name": "no-corrals",
+        "args": [
+          "-s",
+          "astar",
+          "--threads",
+          "8",
+          "--no-corrals"
+        ]
+      },
+      {
+        "name": "no-freeze",
+        "args": [
+          "-s",
+          "astar",
+          "--threads",
+          "8",
+          "--no-freeze"
+        ]
+      },
+      {
+        "name": "h-matching+lc",
+        "args": [
+          "-s",
+          "astar",
+          "--threads",
+          "8",
+          "--heuristic",
+          "matching+lc"
+        ]
+      },
+      {
+        "name": "h-matching+frozen",
+        "args": [
+          "-s",
+          "astar",
+          "--threads",
+          "8",
+          "--heuristic",
+          "matching+frozen"
+        ]
+      },
+      {
+        "name": "h-matching",
+        "args": [
+          "-s",
+          "astar",
+          "--threads",
+          "8",
+          "--heuristic",
+          "matching"
+        ]
+      },
+      {
+        "name": "h-simple",
+        "args": [
+          "-s",
+          "astar",
+          "--threads",
+          "8",
+          "--heuristic",
+          "simple"
+        ]
+      },
+      {
+        "name": "bfs",
+        "args": [
+          "-s",
+          "bfs"
+        ]
+      }
+    ]
+  },
+  "commit": "19143babfd91a7776e864acf14277ff6a9a93112",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "pack": "Microban_155.xsb",
+  "pack_sha256": "4987d260dcf354cdc6bf804538eb631d74337484d35b53541b31476f78b78bc6",
+  "started": "2026-12-01T16:44:01+01:00",
+  "finished": "2026-12-01T16:48:22+01:00",
+  "machine": {
+    "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+    "cpus": 8,
+    "mem_total": "65380192 kB",
+    "kernel": "7.3.6",
+    "python": "3.14.10"
+  }
+}

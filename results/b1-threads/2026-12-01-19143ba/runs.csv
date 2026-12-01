@@ -1,0 +1,13 @@
+config,level,repeat,wall_s,maxrss_kib,solver,heuristic,tunnels,corrals,freeze,partial_expansion,threads,solved,stopped,generated,expanded,reexpanded,reopened,visited,frontier,pruned_dead,pruned_freeze,tunnel_pushes,corral_states
+t1,4,0,12.220282,137388,astar,matching+frozen+lc,true,true,true,true,1,false,expansion_limit,18534467,3000000,0,0,3174186,1772286,2365230,4736253,0,1362842
+t1,4,1,12.178310,137608,astar,matching+frozen+lc,true,true,true,true,1,false,expansion_limit,18534467,3000000,0,0,3174186,1772286,2365230,4736253,0,1362842
+t1,4,2,12.138184,137624,astar,matching+frozen+lc,true,true,true,true,1,false,expansion_limit,18534467,3000000,0,0,3174186,1772286,2365230,4736253,0,1362842
+t2,4,0,6.628790,157508,astar,matching+frozen+lc,true,true,true,true,2,false,expansion_limit,18534467,3000000,0,0,3174186,1772286,2365230,4736253,0,1362842
+t2,4,1,6.621198,157168,astar,matching+frozen+lc,true,true,true,true,2,false,expansion_limit,18534467,3000000,0,0,3174186,1772286,2365230,4736253,0,1362842
+t2,4,2,6.642299,157056,astar,matching+frozen+lc,true,true,true,true,2,false,expansion_limit,18534467,3000000,0,0,3174186,1772286,2365230,4736253,0,1362842
+t4,4,0,3.634494,189732,astar,matching+frozen+lc,true,true,true,true,4,false,expansion_limit,18534467,3000000,0,0,3174186,1772286,2365230,4736253,0,1362842
+t4,4,1,3.654769,189792,astar,matching+frozen+lc,true,true,true,true,4,false,expansion_limit,18534467,3000000,0,0,3174186,1772286,2365230,4736253,0,1362842
+t4,4,2,3.669087,190256,astar,matching+frozen+lc,true,true,true,true,4,false,expansion_limit,18534467,3000000,0,0,3174186,1772286,2365230,4736253,0,1362842
+t8,4,0,2.213784,248556,astar,matching+frozen+lc,true,true,true,true,8,false,expansion_limit,18534467,3000000,0,0,3174186,1772286,2365230,4736253,0,1362842
+t8,4,1,2.218700,248236,astar,matching+frozen+lc,true,true,true,true,8,false,expansion_limit,18534467,3000000,0,0,3174186,1772286,2365230,4736253,0,1362842
+t8,4,2,2.228465,248696,astar,matching+frozen+lc,true,true,true,true,8,false,expansion_limit,18534467,3000000,0,0,3174186,1772286,2365230,4736253,0,1362842
