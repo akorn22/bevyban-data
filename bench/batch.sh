@@ -23,7 +23,7 @@ print("\n".join(n for n in names if n.startswith(sys.argv[1] + "-")))' "$1")
 
 for e in $experiments; do
   if ls results/"$e"/*/meta.json >/dev/null 2>&1; then echo "== $e done"; continue; fi
-  echo "== $e ($(date +%H:%M))"
+  echo "== $e ($(date +%H:%M)), follow with: tail -f results/$e.log"
   python3 bench/run.py "$e" 2>>"results/$e.log" || { echo "FAILED $e, see results/$e.log"; exit 1; }
 done
 echo "== batch $1 finished ($(date +%H:%M))"

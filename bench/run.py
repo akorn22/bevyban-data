@@ -141,9 +141,11 @@ def main() -> None:
         started_file.write_text(datetime.datetime.now().astimezone().isoformat(timespec="seconds"))
     rows = []
     stats_seen: dict[tuple, tuple[str, dict]] = {}
+    levels = level_range(exp["levels"], cli, pack)
+    total = len(exp["configs"]) * len(levels) * exp["repeats"]
     for config in exp["configs"]:
         group = config.get("group", config["name"])
-        for level in level_range(exp["levels"], cli, pack):
+        for level in levels:
             for repeat in range(exp["repeats"]):
                 row = done.get((config["name"], level, repeat))
                 if row is None:
@@ -155,7 +157,8 @@ def main() -> None:
                            "wall_s": f"{wall:.6f}", "maxrss_kib": rss, **pairs}
                     with open(progress, "a") as f:
                         f.write(json.dumps(row) + "\n")
-                    print(f"{config['name']} level={level} repeat={repeat} solved={row['solved']} {wall:.3f}s",
+                    print(f"[{len(rows) + 1}/{total} {datetime.datetime.now():%H:%M}] "
+                          f"{config['name']} level={level} repeat={repeat} solved={row['solved']} {wall:.3f}s",
                           file=sys.stderr)
                 rows.append(row)
                 if row.get("stopped") in ("time_limit", "memory"):
