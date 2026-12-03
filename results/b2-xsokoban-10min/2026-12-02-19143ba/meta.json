@@ -1,0 +1,35 @@
+{
+  "experiment": "b2-xsokoban-10min",
+  "spec": {
+    "commit": "19143ba",
+    "pack": "XSokoban_90.xsb",
+    "levels": "all",
+    "repeats": 1,
+    "time_limit": 600,
+    "memory_max": "48G",
+    "configs": [
+      {
+        "name": "full",
+        "args": [
+          "-s",
+          "astar",
+          "--threads",
+          "8"
+        ]
+      }
+    ]
+  },
+  "commit": "19143babfd91a7776e864acf14277ff6a9a93112",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "pack": "XSokoban_90.xsb",
+  "pack_sha256": "7d4045617038e39f26710e7cdd67b167b349b6b64b4052244a04cc5f4a9ed34f",
+  "started": "2026-12-02T08:07:27+01:00",
+  "finished": "2026-12-03T08:56:09+01:00",
+  "machine": {
+    "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+    "cpus": 8,
+    "mem_total": "65380192 kB",
+    "kernel": "7.3.6",
+    "python": "3.14.10"
+  }
+}
