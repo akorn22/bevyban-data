@@ -4,7 +4,7 @@
 Reads the XSokoban pages of the Sokoban Solver Statistics, saved from
 https://sokoban-solver-statistics.sourceforge.io/statistics/XSokoban/ into one
 folder ("XSokoban.html" and one "<solver> - XSokoban.html" per solver), and
-writes two CSVs to reference/:
+writes two CSVs to OUT_DIR.
 
   xsokoban-solvers.csv  solver, version, limit_s, level, solved, moves, pushes, time_s
                         for every solver and level (90 rows each)
@@ -12,7 +12,7 @@ writes two CSVs to reference/:
 
 time_s is empty where the page shows no time (under a second).
 
-usage: bench/import_stats.py PAGES_DIR
+usage: bench/import_stats.py PAGES_DIR OUT_DIR
 """
 
 import csv
@@ -21,7 +21,6 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
 LEVELS = 90
 LIMITS = {"10 minutes": 600, "24 hours": 86400}
 
@@ -42,10 +41,10 @@ def table(page: str) -> list[dict[str, str]]:
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 3:
         sys.exit(__doc__)
     pages = Path(sys.argv[1]).expanduser()
-    out = ROOT / "reference"
+    out = Path(sys.argv[2]).expanduser()
     out.mkdir(exist_ok=True)
 
     rows = []

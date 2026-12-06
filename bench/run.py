@@ -17,7 +17,8 @@ Running an unfinished experiment again resumes it: runs already in
 progress.jsonl are kept, and only the missing ones are run.
 
 usage: bench/run.py EXPERIMENT
-env:   BEVYBAN_REPO    bevyban checkout (default: ../bevyban next to this repo)
+env:   BEVYBAN_REPO    bevyban checkout (default: a bevyban next to this repo, or
+                       next to the repo that has this one as a submodule)
        BEVYBAN_LEVELS  level pack dir (default: $BEVYBAN_REPO/bevyban-game/assets/levels)
 """
 
@@ -35,7 +36,9 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = Path(os.environ.get("BEVYBAN_REPO", ROOT.parent / "bevyban")).resolve()
+REPO = Path(os.environ.get("BEVYBAN_REPO") or next(
+    (p for p in (ROOT.parent / "bevyban", ROOT.parent.parent / "bevyban") if p.exists()),
+    ROOT.parent / "bevyban")).resolve()
 LEVELS = Path(os.environ.get("BEVYBAN_LEVELS", REPO / "bevyban-game/assets/levels"))
 
 # logfmt keys that name the configuration, not the search result.
