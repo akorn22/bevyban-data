@@ -215,3 +215,25 @@ repeats = 1
 time_limit = 600
 memory_max = "48G"
 configs = [{ name = "full", args = ["-s", "astar", "--threads", "8"] }]
+
+# === Batch 3 (overnight, resumable): XSokoban ablation on all levels ==========
+# Every A* configuration on all 90 levels at 60 s, so the ablation set is the
+# levels any configuration solves rather than those the default solves.
+# BFS is left out: it is the optimality oracle (see b1-*), not a contender.
+[b3-xsokoban-ablation-all]
+commit = "19143ba"
+pack = "XSokoban_90.xsb"
+levels = "all"
+repeats = 1
+time_limit = 60
+memory_max = "48G"
+configs = [
+  { name = "full", args = ["-s", "astar", "--threads", "8"] },
+  { name = "no-tunnels", args = ["-s", "astar", "--threads", "8", "--no-tunnels"] },
+  { name = "no-corrals", args = ["-s", "astar", "--threads", "8", "--no-corrals"] },
+  { name = "no-freeze", args = ["-s", "astar", "--threads", "8", "--no-freeze"] },
+  { name = "h-matching+lc", args = ["-s", "astar", "--threads", "8", "--heuristic", "matching+lc"] },
+  { name = "h-matching+frozen", args = ["-s", "astar", "--threads", "8", "--heuristic", "matching+frozen"] },
+  { name = "h-matching", args = ["-s", "astar", "--threads", "8", "--heuristic", "matching"] },
+  { name = "h-simple", args = ["-s", "astar", "--threads", "8", "--heuristic", "simple"] },
+]
