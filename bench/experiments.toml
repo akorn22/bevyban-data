@@ -250,3 +250,26 @@ memory_max = "48G"
 configs = [
   { name = "no-freeze", args = ["-s", "astar", "--threads", "8", "--no-freeze"] },
 ]
+
+# === Batch 4: the levels closest to the 60 s limit ================================
+# Level 34 (default: 59.7 s) and 79 (53.3 s) decide several ablation claims at 60 s.
+# A 300 s limit gives the configurations that lost them their total expansions, so
+# the claims rest on counts rather than on timing. All at 392f2cd (no-freeze needs
+# the fix); the default's counts must equal b3's at 19143ba.
+[b4-xsokoban-close-levels]
+commit = "392f2cd"
+pack = "XSokoban_90.xsb"
+levels = [34, 79]
+repeats = 1
+time_limit = 300
+memory_max = "48G"
+configs = [
+  { name = "full", args = ["-s", "astar", "--threads", "8"] },
+  { name = "no-tunnels", args = ["-s", "astar", "--threads", "8", "--no-tunnels"] },
+  { name = "no-corrals", args = ["-s", "astar", "--threads", "8", "--no-corrals"] },
+  { name = "no-freeze", args = ["-s", "astar", "--threads", "8", "--no-freeze"] },
+  { name = "h-matching+lc", args = ["-s", "astar", "--threads", "8", "--heuristic", "matching+lc"] },
+  { name = "h-matching+frozen", args = ["-s", "astar", "--threads", "8", "--heuristic", "matching+frozen"] },
+  { name = "h-matching", args = ["-s", "astar", "--threads", "8", "--heuristic", "matching"] },
+  { name = "h-simple", args = ["-s", "astar", "--threads", "8", "--heuristic", "simple"] },
+]
