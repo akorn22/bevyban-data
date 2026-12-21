@@ -16,16 +16,19 @@ and XSokoban surveys at 10 s and 10 min.
 
 ## Experiments
 
-The final runs, all at commit `19143ba`:
+The final runs, at commit `19143ba` unless noted:
 
 | Experiment | What it measures |
 |---|---|
 | `b1-microban` | Microban ablation: every configuration and BFS, 10 s per level |
 | `b1-xsokoban-10s` | Default configuration on all 90 XSokoban levels, 10 s |
-| `b1-xsokoban-ablation` | XSokoban ablation on the 13 levels the default solves in 10 s, 60 s |
+| `b1-xsokoban-ablation` | Earlier XSokoban ablation on the 13 levels the default solves in 10 s, 60 s; superseded by `b3-*` |
 | `b1-threads` | Thread scaling at a fixed budget of three million expansions (level 4) |
 | `b1-pea` | Partial Expansion A\* vs. plain A\* at the same budget (levels 2–5) |
 | `b2-xsokoban-10min` | Default configuration on all 90 XSokoban levels, 10 min |
+| `b3-xsokoban-ablation-all` | XSokoban ablation on all 90 levels, every A\* configuration but no-freeze, 60 s |
+| `b3-xsokoban-ablation-all-nofreeze` | The no-freeze configuration of `b3`, 60 s, at `392f2cd` (fixes its panic) |
+| `b4-xsokoban-close-levels` | Levels 34 and 79 with all eight A\* configurations, 300 s, at `392f2cd` |
 | `counterexample` | A reachable state where one push drops the combined bound by 3 |
 
 The other runs (`smoke`, `xsokoban`, `ablation-*`, `pea-*`, `threads`,
